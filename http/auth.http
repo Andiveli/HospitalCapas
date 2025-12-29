@@ -1,0 +1,29 @@
+### Variables globales
+
+@baseUrl = http://localhost:8080/
+
+
+### Register a new user
+
+POST {{baseUrl}}auth HTTP/1.1
+Content-Type: application/json
+
+{
+  "cedula": "0955321123",
+  "confirmPassword": "12345678",
+  "email": "paciente2@gmail.com",
+  "genero": 2,
+  "passwordHash": "12345678",
+  "primerApellido": "Kenway",
+  "primerNombre": "Connor",
+  "segundoApellido": "",
+  "segundoNombre": ""
+}
+
+
+### Confirm user registration
+
+@token = c428198a-a335-4236-9803-1d6653d4628f
+
+GET {{baseUrl}}auth/confirmar/{{token}} HTTP/1.1
+Accept: application/json
